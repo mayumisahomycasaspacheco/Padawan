@@ -1,3 +1,5 @@
+import random
+from enemigo import Enemigo
 from planeta import Planeta
 from lore import mostrar_final
 
@@ -45,7 +47,30 @@ class Juego:
             print("Ese planeta no existe.")
         
     def combatir(self, enemigo):
-        print("Combate pendiente")
+        print("")
+        print("¡Aparece", enemigo.nombre, "!")
+        
+        while self.jugador.vida > 0 and enemigo.esta_vivo():
+            print("")
+            print("Tu vida: ", self.jugador.vida)
+            print("Vida del enemigo: ", enemigo.vida)
+            input("Presiona Enter para atacar...")
+            
+            danio = random.randint(5, 20)
+            enemigo.recibir_danio(danio)
+            print("Haces", danio, "de daño.")
+            
+            if enemigo.esta_vivo():
+                danio = enemigo.atacar()
+                self.jugador.recibir_danio(danio)
+                print("Te hacen", danio, "de daño.")
+        
+        if self.jugador.vida > 0:
+            print("¡Ganaste!")
+        else:
+            print("Perdiste el combate.")
+            
+        self.jugador.vida = 100
         
     def guardar(self):
         print("Guardado pendiente")
@@ -57,6 +82,7 @@ class Juego:
             print("2. Guardar")
             print("3. Ir al final")
             print("4. Volver al menu")
+            print("5. Entrenar")
             opcion = input(">>> ")
             opcion = opcion.strip()
             
@@ -71,5 +97,10 @@ class Juego:
             
             elif opcion == "4":
                 return
+            
+            elif opcion == "5":
+                droide = Enemigo("Un droide de práctica", 50, 10)
+                self.combatir(droide)
+            
             else:
                 print("Opción no válida")

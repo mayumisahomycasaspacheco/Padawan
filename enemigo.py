@@ -7,4 +7,13 @@ class Enemigo:
         self.danio_maximo = danio_maximo
         
     def atacar(self):
-        return random.randint(1, self.danio_maximo)
+        danio = random.randint(1, self.danio_maximo)
+        return danio
+    
+    def recibir_danio(self, cantidad):
+        self.vida = self.vida - cantidad
+        if self.vida < 0:
+            self.vida = 0
+    
+    def esta_vivo(self):
+        return self.vida > 0
