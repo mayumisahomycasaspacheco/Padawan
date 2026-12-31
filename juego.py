@@ -12,6 +12,12 @@ class Juego:
     def viajar(self):
         print("Viaje pendiente.")
         
+    def combatir(self, enemigo):
+        print("Combate pendiente")
+        
+    def guardar(self):
+        print("Guardado pendiente")
+        
     def jugar(self):
         while True:
             self.jugador.mostrar_estado()
