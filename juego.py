@@ -1,4 +1,5 @@
 from planeta import Planeta
+from lore import mostrar_final
 
 class Juego:
     def __init__(self, jugador):
@@ -32,6 +33,11 @@ class Juego:
                 self.viajar()
             elif opcion == "2":
                 self.guardar()
+                
+            elif opcion == "3":
+                mostrar_final(self.jugador)
+                return
+            
             elif opcion == "4":
                 return
             else:

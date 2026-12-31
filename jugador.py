@@ -7,6 +7,12 @@ class Jugador:
         self.vida = 100
         self.puntos = 0
         
+    def recibir_danio(self, cantidad):
+        self.vida = max(0, self.vida - cantidad)
+        
+    def cambiar_puntos(self, cantidad):
+        self.puntos += cantidad
+        
     def alineacion(self):
         if self.puntos > 0:
             return Alineacion.Luz
