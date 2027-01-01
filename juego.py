@@ -49,7 +49,64 @@ class Juego:
     def combatir(self, enemigo):
         print("")
         print("¡Aparece", enemigo.nombre, "!")
+        bono = 0
+        turnos = 0
         
+        while self.jugador.vida > 0 and enemigo.esta_vivo():
+            print("")
+            print("Tu vida:", self.jugador.vida)
+            print("Vida del enemigo: ", enemigo.vida)
+            print("1. Atacar")
+            print("2. Defender")
+            opcion = input(">>> ")
+            opcion = opcion.strip()
+            
+            if opcion != "1" and opcion != "2":
+                print("Opcion no válida.")
+                continue
+            
+            turnos = turnos + 1
+            
+            if opcion == "1":
+                danio = random.randint(5, 20)
+                danio = danio + bono
+                bono = 0
+                enemigo.recibir_danio(danio)
+                print("Haces", danio, "de daño.")
+                
+            if enemigo.esta_vivo():
+                danio = enemigo.atacar()
+                
+                if opcion == "2":
+                    danio = danio // 2
+                    suerte = random.randint(1, 4)
+                    if suerte == 1:
+                        danio = 0
+                        print("¡Bloqueo perfecto!")
+                        
+                    bono = bono + 10
+                    if bono > 20:
+                        bono = 20
+                        
+                    mensaje = random.randint(1, 3)
+                    if mensaje == 1:
+                        print("Levantas tu sable y te cubres.")
+                    elif mensaje == 2:
+                        print("Esquivas hacia un lado.")
+                    else:
+                        print("Respiras hondo y esperas el momento.")
+                    
+                self.jugador.recibir_danio(danio)
+                print("Te hacen", danio, "de daño.")
+                
+        if self.jugador.vida > 0:
+            print("¡Ganaste!")
+        else:
+            print("Perdiste el combate.")
+            
+        print("El combate duró", turnos, "turnos.")
+        self.jugador.vida = 100
+                
         while self.jugador.vida > 0 and enemigo.esta_vivo():
             print("")
             print("Tu vida: ", self.jugador.vida)
